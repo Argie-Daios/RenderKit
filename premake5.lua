@@ -10,11 +10,16 @@ workspace "RenderKit"
 		"Release"
 	}
 
-	outputdir = "%{cfg.buildcfg}-%{cfg.architecture}";
+	outputdir = "%{cfg.buildcfg}-%{cfg.architecture}"
+
+	IncludeDirs = {}
+	IncludeDirs["GLFW"] = "RenderKit/vendor/GLFW/include"
+	IncludeDirs["GLAD"] = "RenderKit/vendor/GLAD/include"
+	IncludeDirs["glm"] = "RenderKit/vendor/glm"
 
 	filter "system:windows"
     	systemversion "latest"
-    	defines { "RENDERKIT_WINDOWS" }
+    	defines { "RENDERKIT_WINDOWS", "RENDERKIT_GLFW", "RENDERKIT_OPENGL" }
 
 	filter "system:linux"
    		defines { "RENDERKIT_LINUX" }
@@ -35,6 +40,11 @@ workspace "RenderKit"
 		runtime "Release"
 		optimize "On"
 
+	group "Dependencies"
+		include "RenderKit/vendor/GLFW"
+		include "RenderKit/vendor/GLAD"
+	group ""
+
 	project "RenderKit"
 		location "RenderKit"
 		kind "ConsoleApp"
@@ -48,9 +58,22 @@ workspace "RenderKit"
 		{
 			"%{prj.name}/src/**.h",
 			"%{prj.name}/src/**.cpp",
+
+			"%{IncludeDirs.glm}/glm/**.hpp",
+			"%{IncludeDirs.glm}/glm/**.inl"
 		}
 
 		includedirs
 		{
-			"%{prj.name}/src"
+			"%{prj.name}/src",
+			"%{IncludeDirs.GLFW}",
+			"%{IncludeDirs.GLAD}",
+			"%{IncludeDirs.glm}"
+		}
+
+		links
+		{
+			"GLFW",
+			"GLAD",
+			"opengl32.lib"
 		}

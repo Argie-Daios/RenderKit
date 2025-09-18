@@ -1,0 +1,6 @@
+[submodule "RenderKit/vendor/glm"]
+	path = RenderKit/vendor/glm
+	url = https://github.com/g-truc/glm
+[submodule "RenderKit/vendor/GLFW"]
+	path = RenderKit/vendor/GLFW
+	url = https://github.com/Argie-Daios/glfw
