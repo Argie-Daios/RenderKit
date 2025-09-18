@@ -17,7 +17,7 @@ namespace RenderKit
 	void GLFWWindow::OnUpdate()
 	{
 		glfwPollEvents();
-		glfwSwapBuffers(m_Window);
+		m_Context->SwapBuffers();
 	}
 
 	void GLFWWindow::SetVSync(bool enabled)
@@ -45,6 +45,9 @@ namespace RenderKit
 
 		m_Window = glfwCreateWindow((int)windowProps.Width, (int)windowProps.Height,
 			m_Data.Title.c_str(), nullptr, nullptr);
+
+		m_Context = GraphicsContext::Create(m_Window);
+		m_Context->Init();
 
 		SetVSync(true);
 	}

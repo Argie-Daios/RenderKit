@@ -1,7 +1,9 @@
 #pragma once
 
 #include "Core/Window.h"
+
 #include <GLFW/glfw3.h>
+#include "Rendering/GraphicsContext.h"
 
 namespace RenderKit
 {
@@ -25,6 +27,7 @@ namespace RenderKit
 		void Shutdown();
 	private:
 		GLFWwindow* m_Window;
+		ScopePtr<GraphicsContext> m_Context;
 
 		struct WindowData
 		{

@@ -5,7 +5,6 @@
 
 namespace RenderKit 
 {
-
 	class VertexArray
 	{
 	public:
@@ -19,5 +18,7 @@ namespace RenderKit
 
 		virtual const std::vector<RefPtr<VertexBuffer>>& GetVertexBuffers() const = 0;
 		virtual const RefPtr<IndexBuffer>& GetIndexBuffer() const = 0;
+
+		static RefPtr<VertexArray> Create();
 	};
 }

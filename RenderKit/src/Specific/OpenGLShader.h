@@ -1,6 +1,7 @@
 #pragma once
 
 #include "Rendering/Shader.h"
+#include <unordered_map>
 
 namespace RenderKit
 {
@@ -12,6 +13,9 @@ namespace RenderKit
 
 		virtual void Bind() const override;
 		virtual void Unbind() const override;
+	private:
+		std::string GetShaderContent(const std::string& shaderPath) const;
+		void CompileShaders(const std::unordered_map<uint32_t, std::string>& shaderSources);
 	private:
 		uint32_t m_RenderHandle;
 	};
