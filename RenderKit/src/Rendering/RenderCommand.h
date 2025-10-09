@@ -31,6 +31,16 @@ namespace RenderKit
 		{
 			s_RendererAPI->DrawIndexed(vertexArray, count);
 		}
+
+		static void DrawLines(const RefPtr<VertexArray>& vertexArray, uint32_t count)
+		{
+			s_RendererAPI->DrawLines(vertexArray, count);
+		}
+
+		static void SetLineWidth(float width)
+		{
+			s_RendererAPI->SetLineWidth(width);
+		}
 	private:
 		static ScopePtr<RendererAPI> s_RendererAPI;
 	};

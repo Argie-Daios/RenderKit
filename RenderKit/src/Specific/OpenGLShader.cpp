@@ -31,6 +31,16 @@ namespace RenderKit
 		glUseProgram(0);
 	}
 
+	void OpenGLShader::SetMat4(const std::string& name, const glm::mat4& matrix)
+	{
+		GLint location = glGetUniformLocation(m_RenderHandle, name.c_str());
+
+		if (location == -1)
+			std::cout << "There is no uniform named '" << name << "'." << std::endl;
+
+		glUniformMatrix4fv(location, 1, GL_FALSE, &matrix[0][0]);
+	}
+
 	std::string OpenGLShader::GetShaderContent(const std::string& shaderPath) const
 	{
 		std::ifstream stream(shaderPath);

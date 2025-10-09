@@ -16,6 +16,9 @@ namespace RenderKit
 		virtual void Clear() = 0;
 
 		virtual void DrawIndexed(const RefPtr<VertexArray>& vertexArray, uint32_t indexCount = 0) = 0;
+		virtual void DrawLines(const RefPtr<VertexArray>& vertexArray, uint32_t count) = 0;
+
+		virtual void SetLineWidth(float width) = 0;
 
 		static ScopePtr<RendererAPI> Create();
 	};
