@@ -26,8 +26,6 @@ namespace RenderKit
 		std::cout << "Renderer     : " << renderer << std::endl;
 		std::cout << "OpenGL Version  : " << version << std::endl;
 		std::cout << "GLSL Version    : " << glslver << std::endl;
-
-		s_RendererData.MaxBatchCount = quadsPerBuffer;
 	}
 
 	void Renderer::Shutdown()
@@ -207,6 +205,16 @@ namespace RenderKit
 			case RendererDrawMethod::Elements:
 			{
 				RenderCommand::DrawIndexed(batchData.VAO, batchData.TotalIndicesToDraw);
+
+				/*DrawElementsIndirectCommand drawElements;
+				drawElements.Count = batchData.VAO->GetIndexBuffer()->GetCount();
+				drawElements.InstanceCount = 1;
+				drawElements.FirstIndex = 0;
+				drawElements.BaseVertex = 0;
+				drawElements.BaseInstance = 0;
+				RefPtr<IndirectBuffer> indirectBuffer =
+					IndirectBuffer::Create(drawElements);
+				RenderCommand::DrawIndexedIndirect(batchData.VAO, indirectBuffer);*/
 				break;
 			}
 			case RendererDrawMethod::Lines:

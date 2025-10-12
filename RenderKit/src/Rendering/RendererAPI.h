@@ -2,6 +2,7 @@
 
 #include <glm/glm.hpp>
 #include "VertexArray.h"
+#include "IndirectBuffer.h"
 
 namespace RenderKit
 {
@@ -16,6 +17,8 @@ namespace RenderKit
 		virtual void Clear() = 0;
 
 		virtual void DrawIndexed(const RefPtr<VertexArray>& vertexArray, uint32_t indexCount = 0) = 0;
+		virtual void DrawIndexedIndirect(const RefPtr<VertexArray>& vertexArray,
+			const RefPtr<IndirectBuffer>& indirectBuffer) = 0;
 		virtual void DrawLines(const RefPtr<VertexArray>& vertexArray, uint32_t count) = 0;
 
 		virtual void SetLineWidth(float width) = 0;

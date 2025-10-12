@@ -35,6 +35,14 @@ namespace RenderKit
 		glBindTexture(GL_TEXTURE_2D, 0);
 	}
 
+	void OpenGLRendererAPI::DrawIndexedIndirect(const RefPtr<VertexArray>& vertexArray,
+		const RefPtr<IndirectBuffer>& indirectBuffer)
+	{
+		indirectBuffer->Bind();
+		vertexArray->Bind();
+		glDrawElementsIndirect(GL_TRIANGLES, GL_UNSIGNED_INT, 0);
+	}
+
 	void OpenGLRendererAPI::DrawLines(const RefPtr<VertexArray>& vertexArray, uint32_t count)
 	{
 		vertexArray->Bind();

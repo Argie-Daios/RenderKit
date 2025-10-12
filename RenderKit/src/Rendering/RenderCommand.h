@@ -32,6 +32,12 @@ namespace RenderKit
 			s_RendererAPI->DrawIndexed(vertexArray, count);
 		}
 
+		static void DrawIndexedIndirect(const RefPtr<VertexArray>& vertexArray,
+			const RefPtr<IndirectBuffer>& indirectBuffer)
+		{
+			s_RendererAPI->DrawIndexedIndirect(vertexArray, indirectBuffer);
+		}
+
 		static void DrawLines(const RefPtr<VertexArray>& vertexArray, uint32_t count)
 		{
 			s_RendererAPI->DrawLines(vertexArray, count);

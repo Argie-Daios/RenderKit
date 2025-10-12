@@ -14,6 +14,8 @@ namespace RenderKit
 		virtual void Clear() override;
 
 		virtual void DrawIndexed(const RefPtr<VertexArray>& vertexArray, uint32_t indexCount = 0) override;
+		virtual void DrawIndexedIndirect(const RefPtr<VertexArray>& vertexArray,
+			const RefPtr<IndirectBuffer>& indirectBuffer) override;
 		virtual void DrawLines(const RefPtr<VertexArray>& vertexArray, uint32_t count) override;
 
 		virtual void SetLineWidth(float width) override;

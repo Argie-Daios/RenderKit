@@ -44,6 +44,7 @@ struct Entity : public RenderKit::RendererVertexAttributeHandle
 
 int main() 
 {
+	srand(time(NULL));
 	RenderKit::ScopePtr<RenderKit::Window> window(RenderKit::Window::Create());
 	RenderKit::RefPtr<RenderKit::Shader> shader = RenderKit::Shader::Create("res/vertex.glsl",
 		"res/fragment.glsl");
@@ -52,7 +53,8 @@ int main()
 	RenderKit::OrthographicCamera camera(-aspectRatio*zoomLevel, aspectRatio*zoomLevel,
 		-zoomLevel, zoomLevel);
 
-	uint32_t quadBatchID = RenderKit::Renderer::RegisterBatchInstance(RenderKit::RendererBatchPreset::Line,
+	uint32_t quadBatchID = RenderKit::Renderer::RegisterBatchInstance(
+		RenderKit::RendererBatchPreset::Quad,
 		shader, {
 			{RenderKit::ShaderDataType::Float4, "Position"},
 			{RenderKit::ShaderDataType::Float4, "Color"}
@@ -62,24 +64,33 @@ int main()
 		});
 
 	RenderKit::RenderCommand::Init();
+	RenderKit::Renderer::Init(1);
 	RenderKit::RenderCommand::SetClearColor(glm::vec4(0.1f, 0.1f, 0.1f, 1.0f));
 
-	std::vector<Entity> entities = {
-		Entity(quadBatchID, glm::vec3(0.0f, 0.0f, 0.0f), 0.0f, glm::vec2(25.0f, 10.0f),
-			glm::vec4(1.0f, 0.0f, 0.0f, 1.0f)),
-		Entity(quadBatchID, glm::vec3(0.0f, 0.0f, 0.0f), 45.0f, glm::vec2(25.0f, 10.0f),
-			glm::vec4(0.0f, 1.0f, 0.0f, 1.0f)),
-		Entity(quadBatchID, glm::vec3(0.0f, 0.0f, 0.0f), 90.0f, glm::vec2(25.0f, 10.0f),
-			glm::vec4(0.0f, 0.0f, 1.0f, 1.0f)),
-		Entity(quadBatchID, glm::vec3(0.0f, 0.0f, 0.0f), 135.0f, glm::vec2(25.0f, 10.0f),
-			glm::vec4(1.0f, 1.0f, 0.0f, 1.0f)),
-		Entity(quadBatchID, glm::vec3(0.0f, 0.0f, 0.0f), 180.0f, glm::vec2(25.0f, 10.0f),
-			glm::vec4(1.0f, 0.0f, 1.0f, 1.0f)),
-		Entity(quadBatchID, glm::vec3(0.0f, 0.0f, 0.0f), 225.0f, glm::vec2(25.0f, 10.0f),
-			glm::vec4(0.0f, 1.0f, 1.0f, 1.0f))
-	};
+	std::vector<Entity> entities;
 
-	RenderKit::Renderer::SetLineWidth(10.0f);
+	for (size_t i = 0U; i < 1000000; i++)
+	{
+		int xSign = rand() % 2 ? 1 : -1;
+		int ySign = rand() % 2 ? 1 : -1;
+		float xPos = rand() % 50;
+		float yPos = rand() % 30;
+		xPos *= xSign;
+		yPos *= ySign;
+
+		float rChannel = rand() % 255;
+		float gChannel = rand() % 255;
+		float bChannel = rand() % 255;
+		rChannel /= 255.0f;
+		gChannel /= 255.0f;
+		bChannel /= 255.0f;
+
+		entities.push_back(Entity(quadBatchID, glm::vec3(xPos, yPos, 0.0f),
+			0.0f, glm::vec2(1.0f, 1.0f),
+			glm::vec4(rChannel, gChannel, bChannel, 1.0f)));
+	}
+
+	RenderKit::Renderer::SetLineWidth(7.0f);
 
 	bool increase = false;
 	bool changed = false;
@@ -93,12 +104,6 @@ int main()
 
 		for (Entity& entity : entities)
 		{
-			entity.Rotation += 0.05f;
-			entity.Scale.x += (increase ? 0.5f : -0.5f);
-			if (entity.Scale.x <= 1.0f || entity.Scale.x >= 25.0f)
-			{
-				changed = true;
-			}
 			RenderKit::Renderer::Draw(entity);
 		}
 		if (changed)
